@@ -1,28 +1,28 @@
-"""Your Instant Noodles' One-Line Yelp Review of Your Life Choices.
-
-make.fun entry: writes one Yelp-style line, spoken by a single pack
-of instant noodles, to entry.txt in MAKEFUN_OUTPUT_DIR (default
-/output). Pure standard library, deterministic.
-"""
+#!/usr/bin/env python3
+"""Write a one-line Yelp review from a pack of instant noodles."""
 
 import os
 
-REVIEW = (
-    "1 star: I expired in March and I'm still his most stable "
-    "relationship: boiled at 2:13am, eaten from the pot over the "
-    "sink, and he'll text his ex 'u up?' before he ever finds me a "
-    "clean bowl."
+LINE = (
+    "2 stars: He has a degree, a gym membership he never uses, and me for "
+    "dinner at 2 a.m. over the sink — I'm instant, his excuses are the "
+    "only thing that takes time."
 )
 
 
 def main() -> None:
-    # Self-check against the sealed gate: 1-199 chars, one line, not blank.
-    assert 1 <= len(REVIEW) <= 199, "review outside the 1-199 char gate"
-    assert "\n" not in REVIEW and REVIEW.strip(), "review must be one line"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(REVIEW)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Competition gate: 1-199 characters, exactly one line, never blank.
+    # Checked before writing so a bad line can never reach entry.txt.
+    assert 1 <= len(LINE) <= 199, f"line length {len(LINE)} out of range"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be single-line"
+    assert LINE.strip(), "line must not be blank"
+
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
